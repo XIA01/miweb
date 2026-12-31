@@ -1,4 +1,4 @@
-import { Atom, Bot, Cctv, Code2, Database, Gamepad2, HeartPulse, HouseHeart, MapPin, Radar, ScanLine, Waves, Wrench } from 'lucide-react'
+import { Atom, Bot, Cctv, Code2, Database, Gamepad2, HeartPulse, HouseHeart, MapPin, Radar, ScanLine, Waves, Wrench, Newspaper, ShieldCheck, BookOpen } from 'lucide-react'
 
 const MAP = {
   cctv: Cctv,
@@ -14,6 +14,9 @@ const MAP = {
   waves: Waves,
   wrench: Wrench,
   code: Code2,
+  newspaper: Newspaper,
+  shield: ShieldCheck,
+  book: BookOpen,
 }
 
 export function ProjectIcon({ name, ...props }) {

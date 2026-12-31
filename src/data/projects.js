@@ -228,11 +228,92 @@ link.on('payload', (p) => {
   pairing.destroy(code);
 });`,
   },
+  {
+    "id": "orilla-en-acta",
+    "title": "ORILLA EN ACTA",
+    "category": "Redacción AI-native · Noticias locales",
+    "icon": "newspaper",
+    "color": "#38bdf8",
+    "summary": "Medio digital de Mar del Plata que investiga y publica noticias de servicio, actualidad local y fuentes públicas verificables.",
+    "highlights": [
+      "Agentes especializados buscan información municipal, judicial y de servicio en fuentes primarias.",
+      "Redacción y revisión independiente, enlaces originales, fecha y registro de correcciones.",
+      "Publicación estática automatizada con verificación de los archivos desplegados e ilustraciones editoriales originales."
+    ],
+    "stack": [
+      "Agentes IA",
+      "JavaScript",
+      "HTML/CSS",
+      "Git",
+      "Vercel"
+    ],
+    "live": "https://orilla-en-acta.vercel.app/",
+    "repo": null,
+    "code": "// Esquema editorial\nconst fuente = 'primaria';\nconst estado = 'verificado';\n// Redacción → revisión → publicación"
+  },
+  {
+    "id": "trama-de-incidentes",
+    "title": "TRAMA DE INCIDENTES",
+    "category": "Redacción AI-native · Ciberseguridad",
+    "icon": "shield",
+    "color": "#34d399",
+    "summary": "Observatorio de alertas e incidentes de seguridad informática en Argentina, con clasificación y trazabilidad de la evidencia.",
+    "highlights": [
+      "Guardia de investigación en organismos públicos, autoridades y fuentes oficiales.",
+      "Separa alertas preventivas, incidentes confirmados y pistas pendientes de corroboración.",
+      "Revisión editorial de datos sensibles: no publica filtraciones, credenciales ni cifras sin respaldo."
+    ],
+    "stack": [
+      "Agentes IA",
+      "Fuentes primarias",
+      "HTML/CSS",
+      "Git",
+      "Vercel"
+    ],
+    "live": "https://trama-de-incidentes.vercel.app/",
+    "repo": null,
+    "code": "// Esquema de verificación\nconst alerta = 'preventiva';\nconst incidente = 'confirmado';\n// Sin evidencia: pendiente"
+  },
+  {
+    "id": "futuro-con-fecha",
+    "title": "FUTURO CON FECHA",
+    "category": "Redacción AI-native · Ciencia y tecnología",
+    "icon": "book",
+    "color": "#c084fc",
+    "summary": "Publicación que compara obras de ciencia ficción con avances tecnológicos y científicos documentados en la fecha de cada análisis.",
+    "highlights": [
+      "Investigación de obras y papers con enlaces a fuentes originales.",
+      "Distingue anticipaciones literarias, resultados medidos, hipótesis y especulación.",
+      "Archivo de artículos, ilustraciones originales y perspectiva temporal verificable."
+    ],
+    "stack": [
+      "Agentes IA",
+      "Investigación científica",
+      "JavaScript",
+      "Git",
+      "Vercel"
+    ],
+    "live": "https://futuro-con-fecha.vercel.app/",
+    "repo": null,
+    "code": "// Esquema comparativo\nconst obra = 'ciencia ficción';\nconst evidencia = 'ciencia real';\n// Contrastar fecha y límites"
+  },
 ]
 
 // Categorías que flotan alrededor del avatar. Un proyecto puede estar en más de una
 // sólo si alguien que entra a esa categoría lo buscaría ahí (ej. WiFi MDP: ciudad y utilidad).
 export const categories = [
+  {
+    "id": "medios",
+    "title": "MEDIOS IA",
+    "tagline": "Redacción AI-native: tres medios con investigación y verificación editorial.",
+    "icon": "newspaper",
+    "color": "#22d3ee",
+    "projects": [
+      "orilla-en-acta",
+      "trama-de-incidentes",
+      "futuro-con-fecha"
+    ]
+  },
   {
     id: 'diversion',
     title: 'DIVERSIÓN',
