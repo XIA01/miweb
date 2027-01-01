@@ -17,7 +17,7 @@ export function toAutomaticProject(record) {
     }
   }
 
-  const { url, verifiedOn, verification } = release
+  const { url, verifiedOn, verification, kind } = release
   const link = new URL(url)
   const hostname = link.hostname.replace(/\.+$/, '')
   const date = new Date(verifiedOn + 'T00:00:00Z')
@@ -33,9 +33,9 @@ export function toAutomaticProject(record) {
   }
   return {
     ...project,
-    status: published,
+    status: kind === 'educational-demo' ? 'Demo educativa disponible' : published,
     live: link.href,
-    liveLabel: 'Abrir aplicación',
+    liveLabel: kind === 'educational-demo' ? 'Abrir demo educativa' : 'Abrir aplicación',
     repo: null,
     workflow: automaticWorkflow,
     release: { verifiedOn, verification },
@@ -49,15 +49,20 @@ const records = [
     category: 'Desarrollo automático · Simulación',
     icon: 'atom',
     color: '#a78bfa',
-    summary: 'Entorno experimental para explorar universos con reglas modificables y estudiar cómo evolucionan sus estados.',
+    summary: 'Demo educativa interactiva de autómatas celulares con motor nativo Zig compilado a WebAssembly. Permite explorar la evolución de un tablero con leyes configurables y semilla reproducible.',
     highlights: [
-      'Objetivo: llevar los prototipos a una herramienta reproducible para experimentar con leyes dinámicas.',
-      'Trabajo actual: controles deterministas para guardar, restaurar y reproducir estados.',
-      'Pendiente: compilación y validación integral de la aplicación antes de publicar una demo.',
+      'Modificá leyes y regiones, elegí una semilla y avanzá el tablero de forma determinista.',
+      'Exportá y restaurá una reproducción JSON o descargá el estado como imagen PGM.',
+      'Simulación educativa reproducible: no demuestra inteligencia general ni valida una teoría física.',
     ],
-    stack: ['Zig', 'Simulación', 'Validación reproducible'],
-    code: '// Plan de trabajo\n// Reglas y estados\n// Guardar / restaurar\n// Validar reproducción',
-    release: null,
+    stack: ['Zig', 'WebAssembly', 'Autómatas celulares'],
+    code: '// Motor Zig + WASM\n// Leyes y semilla\n// Reproducción JSON\n// Exportación PGM',
+    release: {
+      kind: 'educational-demo',
+      url: 'https://genesis-interactive-lab.vercel.app/',
+      verifiedOn: '2027-01-01',
+      verification: 'Motor WebAssembly y reproducción verificados con pruebas independientes; demo educativa.',
+    },
   },
   {
     id: 'auto-cerejax',

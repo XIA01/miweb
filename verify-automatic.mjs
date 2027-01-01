@@ -12,10 +12,17 @@ assert.deepEqual(projectsOf(automaticCategory).map(p=>p.title),wanted);
 assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
 assert.equal(categories[0].id,'medios');
 assert.equal(automaticProjects.length,3);
+const genesisURL='https://genesis-interactive-lab.vercel.app/';
 for(const p of automaticProjects){
- assert.equal(p.status,'En desarrollo');assert.equal(p.live,null);assert.equal(p.repo,null);
+ assert.equal(p.repo,null);
+ if(p.id==='auto-genesis'){
+   assert.equal(p.status,'Demo educativa disponible');assert.equal(p.live,genesisURL);
+   assert.equal(p.liveLabel,'Abrir demo educativa');assert(p.release.verification);
+ }else{
+   assert.equal(p.status,'En desarrollo');assert.equal(p.live,null);assert(!p.release);
+ }
  assert(p.workflow.includes('literatura técnica'));assert(p.workflow.includes('publicar únicamente'));
- assert(!p.release);
+
 }
 const fixture={title:'Fixture',release:{url:'https://example.com/app',verifiedOn:'2027-01-01',verification:'Verificación de muestra.'}};
 assert.equal(toAutomaticProject(fixture).live,'https://example.com/app');
@@ -75,17 +82,23 @@ try{
   assert(await evalv('Array.from(document.querySelectorAll("h2")).some(x=>x.innerText==="DESARROLLO AUTOMÁTICO")'));
   assert(await evalv('document.documentElement.scrollWidth<=innerWidth'));
   for(const name of wanted){
+   const isGenesis=name==='GENESIS';const status=isGenesis?'Demo educativa disponible':'En desarrollo';
    const sel='article[aria-label="Abrir '+name+'"]';
    const details=await evalv('(()=>{let a=document.querySelector('+JSON.stringify(sel)+');if(!a)return null;a.scrollIntoView();return {name:a.getAttribute("aria-label"),status:a.querySelector(".card-cat")?.textContent,content:a.textContent.slice(0,300),width:a.getBoundingClientRect().width,vw:innerWidth}})()');
    console.log(JSON.stringify({width,name,details}));
-   assert(details && details.status==='En desarrollo' && details.width<=details.vw,name+' visible status');
+   assert(details && details.status===status && details.width<=details.vw,name+' visible status');
    assert(await evalv('(()=>{let a=document.querySelector('+JSON.stringify(sel)+');a.click();return true})()'));
    let found=false;for(let i=0;i<50;i++){if(await evalv('document.querySelector("[role=dialog] #project-title")?.textContent==='+JSON.stringify(name))){found=true;break}await sleep(100)}
    assert(found,name);
-   assert(await evalv('(()=>{const d=document.querySelector("[role=dialog]");return d.querySelector("[data-project-status]")?.textContent==="En desarrollo" && d.textContent.includes("SIN DEMO PÚBLICA AÚN") && d.textContent.includes("DESARROLLO AUTOMÁTICO") && d.textContent.includes("literatura técnica") && d.textContent.includes("INFRAESTRUCTURA PRIVADA") && d.querySelectorAll("a").length===0})()'),name+' modal');
+   assert(await evalv('(()=>{const d=document.querySelector("[role=dialog]");return d.querySelector("[data-project-status]")?.textContent==='+JSON.stringify(status)+' && d.textContent.includes("DESARROLLO AUTOMÁTICO") && d.textContent.includes("literatura técnica") && d.textContent.includes("INFRAESTRUCTURA PRIVADA")})()'),name+' modal');
+   if(isGenesis){
+     assert(await evalv('(()=>{const d=document.querySelector("[role=dialog]"),a=d.querySelector("a");return d.querySelectorAll("a").length===1&&a.href==='+JSON.stringify(genesisURL)+'&&a.textContent.includes("ABRIR DEMO EDUCATIVA")&&a.rel.includes("noreferrer")&&d.textContent.includes("Verificación publicada")&&d.textContent.includes("no demuestra inteligencia general")})()'),name+' verified demo link');
+   }else{
+     assert(await evalv('(()=>{const d=document.querySelector("[role=dialog]");return d.textContent.includes("SIN DEMO PÚBLICA AÚN")&&d.querySelectorAll("a").length===0})()'),name+' no demo');
+   }
    await sleep(2100);
    assert(await evalv('(()=>{const d=document.querySelector("[role=dialog]"),r=d.getBoundingClientRect();return Number(getComputedStyle(d).opacity)>0.9&&r.width>0&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1})()'),name+' layout');
-   report.push({width,name,status:'En desarrollo',live:null,modal:'PASS'});
+   report.push({width,name,status,live:isGenesis?genesisURL:null,modal:'PASS'});
    assert(await evalv('(()=>{const b=document.querySelector("[role=dialog] button.back-btn");if(!b)return false;b.click();return true})()'));
    for(let i=0;i<50;i++){if(!await evalv('Boolean(document.querySelector("[role=dialog]"))'))break;await sleep(100)}
    assert(!await evalv('Boolean(document.querySelector("[role=dialog]"))'));
