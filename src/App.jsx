@@ -162,12 +162,13 @@ export default function App() {
         </div>
       ) : (
         <div className="absolute inset-0 overflow-y-auto px-4 pb-16 pt-24">
-          <div className="mx-auto grid max-w-3xl gap-8">
+          <div className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] gap-8">
             {categories.map((c) => (
-              <section key={c.id} className="grid gap-4">
+              <section key={c.id} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
                 <h2 className="card-title text-2xl" style={{ '--c': c.color }}>
                   {c.title}
                 </h2>
+                {c.id === 'automatic-development' && <p className="text-sm leading-relaxed text-slate-300">{c.tagline}</p>}
                 {projectsOf(c).map((p, i) => (
                   <ProjectCard key={p.id} project={p} variant="mobile" index={i} onOpen={open} />
                 ))}

@@ -1,3 +1,5 @@
+import { automaticCategory, automaticProjects } from './automatic-development.js'
+
 // Proyectos reales publicados en el portafolio (misma fuente que el CV).
 // El orden define la posición inicial en la órbita (el primero arranca al frente).
 
@@ -297,6 +299,7 @@ link.on('payload', (p) => {
     "repo": null,
     "code": "// Esquema comparativo\nconst obra = 'ciencia ficción';\nconst evidencia = 'ciencia real';\n// Contrastar fecha y límites"
   },
+  ...automaticProjects,
 ]
 
 // Categorías que flotan alrededor del avatar. Un proyecto puede estar en más de una
@@ -314,6 +317,7 @@ export const categories = [
       "futuro-con-fecha"
     ]
   },
+  automaticCategory,
   {
     id: 'diversion',
     title: 'DIVERSIÓN',

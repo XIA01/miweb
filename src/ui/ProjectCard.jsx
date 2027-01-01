@@ -49,12 +49,12 @@ export default function ProjectCard({ project, variant = 'side', index = 0, acti
 
   if (variant === 'mobile') {
     return (
-      <article {...common} className="holo-card mobile flex h-full flex-col p-3 text-left">
+      <article {...common} className="holo-card mobile flex h-full min-w-0 flex-col p-3 text-left">
         <div className="flex gap-3">
           <Preview project={project} className="h-[72px] w-[84px] shrink-0" />
           <div className="min-w-0">
             <h3 className="card-title text-[19px] leading-none">{project.title}</h3>
-            <p className="card-cat mt-1 text-[10px]">{project.category}</p>
+            <p className="card-cat mt-1 text-[10px]">{project.status ?? project.category}</p>
             <p className="mt-1.5 text-[11px] leading-snug text-slate-300 line-clamp-2">{project.summary}</p>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function ProjectCard({ project, variant = 'side', index = 0, acti
         </div>
       </div>
       <h3 className="card-title mt-2 text-[17px] leading-none">{project.title}</h3>
-      <p className="card-cat mt-1 text-[9.5px]">{project.category}</p>
+      <p className="card-cat mt-1 text-[9.5px]">{project.status ?? project.category}</p>
       <ViewButton project={project} onOpen={onOpen} className="mt-auto text-[10px]" />
     </article>
   )

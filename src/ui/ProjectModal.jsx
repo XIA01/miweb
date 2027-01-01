@@ -52,10 +52,18 @@ export default function ProjectModal({ project, index, isMobile, onClose }) {
           <p className="text-[11px] tracking-[0.25em] text-slate-400">PROYECTO {String(index + 1).padStart(2, '0')}</p>
           <h2 id="project-title" className="card-title text-3xl leading-none">{project.title}</h2>
           <p className="card-cat mt-1 text-[13px]">{project.category}</p>
+          {project.status && <p className="chip mt-2 inline-block" data-project-status>{project.status}</p>}
         </div>
       </div>
 
       <p className="mt-5 text-[15px] leading-relaxed text-slate-200" data-reveal>{project.summary}</p>
+
+      {project.workflow && (
+        <section className="mt-5" data-reveal>
+          <h3 className="section-label">// DESARROLLO AUTOMÁTICO</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.workflow}</p>
+        </section>
+      )}
 
       <h3 className="section-label mt-6" data-reveal>// DETALLES TÉCNICOS</h3>
       <ul className="mt-2 space-y-2">
@@ -75,9 +83,18 @@ export default function ProjectModal({ project, index, isMobile, onClose }) {
       </div>
 
       <div className="mt-7 flex flex-wrap gap-3" data-reveal>
-        <a href={project.live} target="_blank" rel="noreferrer" className="view-btn flex items-center gap-2 rounded-lg px-5 py-2.5 text-[13px] font-bold tracking-[0.12em] text-[#031018]">
-          <ExternalLink size={16} /> {project.liveLabel?.toUpperCase() ?? 'VER EN VIVO'}
-        </a>
+        {project.live ? (
+          <a href={project.live} target="_blank" rel="noreferrer" className="view-btn flex items-center gap-2 rounded-lg px-5 py-2.5 text-[13px] font-bold tracking-[0.12em] text-[#031018]">
+            <ExternalLink size={16} /> {project.liveLabel?.toUpperCase() ?? 'VER EN VIVO'}
+          </a>
+        ) : (
+          <span className="ghost-btn flex items-center rounded-lg px-4 py-2.5 text-[12px] tracking-[0.1em]">SIN DEMO PÚBLICA AÚN</span>
+        )}
+        {project.release && (
+          <p className="w-full text-sm leading-relaxed text-slate-300" data-reveal>
+            Verificación publicada el {project.release.verifiedOn}: {project.release.verification}
+          </p>
+        )}
         {project.repo ? (
           <a href={project.repo} target="_blank" rel="noreferrer" className="ghost-btn flex items-center gap-2 rounded-lg px-5 py-2.5 text-[13px] font-semibold tracking-[0.12em]">
             <GithubIcon className="h-4 w-4" /> CÓDIGO
